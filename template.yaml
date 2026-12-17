@@ -7,7 +7,7 @@ Resources:
       Runtime: nodejs24.x
       CodeUri: backend/
       Handler: index.handler
-      Timeout: 12
+      Timeout: 29
       Environment:
         Variables:
           NOTICE_TABLE: ""

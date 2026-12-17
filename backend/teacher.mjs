@@ -49,6 +49,16 @@ export async function teacher(event, store, env=process.env) {
   try { request = JSON.parse(event.body) }
   catch { return reply(400,{error:'Invalid request.'}) }
   if (request?.step==='login') return reply(200,{school:'pine'})
+  if (request?.step==='extract') {
+    try {
+      const {extract} = await import('./extract.mjs')
+      const data = await extract(request.image)
+      return reply(data.error ? 400 : 200,data)
+    } catch (error) {
+      console.error('Extraction failed',error.name)
+      return reply(502,{error:'Extraction failed. Check AWS access and the SAM log, or enter details manually.'})
+    }
+  }
   const notice = normalize(request?.notice)
   if (!notice || !['preview','publish'].includes(request.step)) {
     return reply(400,{error:'Check the reference, dates, class range and both notice texts.'})

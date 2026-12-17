@@ -28,3 +28,7 @@ footer { color:#526862; font-size:15px; margin:22px 0 }
 .staff button[type=submit] { margin:20px 0; background:#153c38; color:white; width:100% }
 .staff [role=alert] { color:#963711 }
 footer { display:flex; flex-wrap:wrap; gap:12px }
+.scan { border:1px solid #a3b5ad; border-radius:12px; padding:0 15px; margin-top:16px }
+.scan img { width:100%; max-height:440px; object-fit:contain; margin-top:12px }
+.scan button { margin:12px 0 }
+.scan button:disabled { opacity:.6; cursor:wait }
