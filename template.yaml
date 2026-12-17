@@ -7,6 +7,11 @@ Resources:
       Runtime: nodejs24.x
       CodeUri: backend/
       Handler: index.handler
+      Timeout: 12
+      Environment:
+        Variables:
+          NOTICE_TABLE: ""
+          LOCAL_DB_URL: ""
       Events:
         Lookup:
           Type: Api

@@ -35,9 +35,18 @@ export async function handler(event) {
   const day = new Date(date + 'T00:00:00Z')
   const valid = school === 'pine' && /^([1-9]|1[012])$/.test(grade) &&
     Number.isFinite(day.valueOf()) && day.toISOString().slice(0,10) === date
-  return {
-    statusCode: valid ? 200 : 400,
-    headers: {'Content-Type':'application/json', 'Cache-Control':'no-store'},
-    body: JSON.stringify(valid ? resolve(notices, school, Number(grade), date) : {error:'Invalid query'})
+  const headers = {'Content-Type':'application/json', 'Cache-Control':'no-store'}
+  if (!valid) return {statusCode:400, headers, body:JSON.stringify({error:'Invalid query'})}
+  let records = notices
+  if (process.env.NOTICE_TABLE) {
+    try {
+      const {readPublished} = await import('./store.mjs')
+      records = await readPublished(school)
+      headers['X-Notice-Source'] = 'dynamodb'
+    } catch (error) {
+      console.error('Notice lookup failed', error.name)
+      return {statusCode:503, headers, body:JSON.stringify({error:'Notice database unavailable'})}
+    }
   }
+  return {statusCode:200, headers, body:JSON.stringify(resolve(records, school, Number(grade), date))}
 }

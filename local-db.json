@@ -1,0 +1,6 @@
+{
+  "SchoolStatus": {
+    "NOTICE_TABLE": "ChuttiNotices",
+    "LOCAL_DB_URL": "http://host.docker.internal:8000"
+  }
+}
