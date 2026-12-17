@@ -29,9 +29,22 @@ function describe(result) {
 }
 
 export async function teacher(event, store, env=process.env) {
-  const token = event.headers?.authorization ?? event.headers?.Authorization
-  if (env.AWS_SAM_LOCAL!=='true' || !env.LOCAL_DB_URL || !env.TEACHER_KEY ||
-      token !== 'Bearer ' + env.TEACHER_KEY) return reply(403,{error:'Check your local teacher code.'})
+  const deny = (reason, message) => {
+    console.warn('Staff access denied:', reason)
+    return reply(403,{error:message})
+  }
+  if (env.AWS_SAM_LOCAL?.toLowerCase() !== 'true') {
+    return deny('SAM_LOCAL_REQUIRED','Teacher mode requires local SAM.')
+  }
+  if (!env.LOCAL_DB_URL || !env.TEACHER_KEY) {
+    return deny('SETTINGS_MISSING','Start SAM with node teacher-start.mjs to load teacher settings.')
+  }
+  const auth = Object.entries(event.headers ?? {}).find(([name])=>name.toLowerCase()==='authorization')
+  const token = auth?.[1]?.trim().match(/^Bearer +([^ ]+)$/i)?.[1]
+  if (!token) return deny('HEADER_MISSING','The teacher code did not reach the server. Refresh and sign in again.')
+  if (token !== env.TEACHER_KEY) {
+    return deny('CODE_MISMATCH','Code mismatch. Copy only the code from the current SAM terminal.')
+  }
   let request
   try { request = JSON.parse(event.body) }
   catch { return reply(400,{error:'Invalid request.'}) }

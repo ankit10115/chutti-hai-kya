@@ -7,7 +7,7 @@ import {spawnSync} from 'node:child_process'
 const settings = JSON.parse(readFileSync('local-db.json','utf8'))
 const directory = mkdtempSync(join(tmpdir(),'chutti-'))
 const file = join(directory,'local.json')
-const key = randomBytes(18).toString('base64url')
+const key = randomBytes(16).toString('hex')
 settings.SchoolStatus.TEACHER_KEY = key
 try {
   writeFileSync(file,JSON.stringify(settings),{mode:0o600})

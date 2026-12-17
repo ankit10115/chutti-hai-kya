@@ -41,3 +41,10 @@ test('changed, invalid, conflicting and stale requests rejected',async()=>{
   records.push({...notices[0],id:'W99'})
   assert.equal((await request('publish',notice,digest)).statusCode,409)
 })
+
+test('login accepts case-insensitive HTTP names and SAM flag but exact credentials',async()=>{
+  const event = {headers:{AUTHORIZATION:'bearer test'},body:JSON.stringify({step:'login'})}
+  assert.equal((await teacher(event,null,{...env,AWS_SAM_LOCAL:'True'})).statusCode,200)
+  assert.equal((await teacher(event,null,{...env,TEACHER_KEY:'TEST'})).statusCode,403)
+  assert.equal((await teacher(event,null,{...env,LOCAL_DB_URL:''})).statusCode,403)
+})
