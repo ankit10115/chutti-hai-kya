@@ -31,11 +31,15 @@ export function resolve(records, school, grade, date) {
 }
 
 export async function handler(event) {
+  if (event.httpMethod === 'POST' && event.path === '/staff') {
+    const {teacher} = await import('./teacher.mjs')
+    return teacher(event, await import('./store.mjs'))
+  }
   const {school, grade, date} = event.queryStringParameters ?? {}
   const day = new Date(date + 'T00:00:00Z')
   const valid = school === 'pine' && /^([1-9]|1[012])$/.test(grade) &&
     Number.isFinite(day.valueOf()) && day.toISOString().slice(0,10) === date
-  const headers = {'Content-Type':'application/json', 'Cache-Control':'no-store'}
+  const headers = {'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'no-store'}
   if (!valid) return {statusCode:400, headers, body:JSON.stringify({error:'Invalid query'})}
   let records = notices
   if (process.env.NOTICE_TABLE) {

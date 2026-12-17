@@ -2,7 +2,7 @@ import {defineConfig} from 'vite'
 import {handler} from './backend/index.mjs'
 
 export default defineConfig(({mode}) => {
-  if (mode === 'sam') return {server:{proxy:{'/status':'http://127.0.0.1:3000'}}}
+  if (mode === 'sam') return {server:{proxy:{'/staff':'http://127.0.0.1:3000','/status':'http://127.0.0.1:3000'}}}
   return {
     plugins:[{
       name:'local-lambda',

@@ -11,10 +11,17 @@ Resources:
       Environment:
         Variables:
           NOTICE_TABLE: ""
-          LOCAL_DB_URL: ""
+          TEACHER_KEY: ""
+          LOCAL_DB_URL:  ""
       Events:
         Lookup:
           Type: Api
           Properties:
             Path: /status
             Method: get
+
+        Staff:
+          Type: Api
+          Properties:
+            Path: /staff
+            Method: post
