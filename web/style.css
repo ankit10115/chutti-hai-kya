@@ -1,0 +1,24 @@
+* { box-sizing:border-box }
+body { background:#f9f7ed; color:#153c38; font:17px/1.5 system-ui,sans-serif }
+main { width:min(660px,90%); margin:auto; padding:24px 0 }
+header { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #c9d3c8; padding-bottom:18px }
+strong { font-size:21px; letter-spacing:-.6px }
+i { color:#c34d23; font:normal 30px sans-serif; vertical-align:middle }
+button,select,input { font:inherit; color:inherit; border:1px solid #a3b5ad; border-radius:12px; background:white; padding:11px 14px; cursor:pointer }
+button { font-size:16px; font-weight:600 }
+.eyebrow { margin:42px 0 8px; text-transform:uppercase; letter-spacing:1.5px; font-size:13px; font-weight:700; color:#9b431a }
+h1 { font-size:clamp(38px,7vw,64px); letter-spacing:-.05em; line-height:1.2; margin:0 }
+:lang(hi) h1,:lang(hi) h2 { letter-spacing:0; line-height:1.45 }
+.school { margin:8px 0 26px }
+.controls { display:grid; grid-template-columns:2fr 3fr; gap:14px }
+label { font-weight:600; min-width:0; font-size:15px }
+select,input { display:block; margin-top:6px; width:100%; min-width:0; height:52px; font-size:16px }
+section { margin-top:22px; background:#e4e9e3; border-radius:22px; padding:clamp(20px,5vw,34px) }
+.closed { background:#ffdfcc; color:#772e14 }
+.timing { background:#d8eee2; color:#104d40 }
+h2 { margin:10px 0; font-size:clamp(28px,5vw,40px); line-height:1.16; letter-spacing:-.035em }
+section p { margin:12px 0 18px }
+details { border-top:1px solid #0002 }
+summary { padding:13px 0; cursor:pointer; font-weight:650 }
+footer { color:#526862; font-size:15px; margin:22px 0 }
+@media(max-width:380px){.controls{grid-template-columns:1fr}strong{font-size:18px}}
