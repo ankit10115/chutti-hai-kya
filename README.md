@@ -23,4 +23,4 @@ Open the new Vite link and change the class. Check for GET /status and HTTP 200 
 
 The production build needs a same-origin /status API. Publishing, sign-in, DynamoDB, audio and AI are future work. Only one level of reviewed amendments is supported. No real notices or official data are used.
 
-AI assistance: ChatGPT / Codex generated this starter, including code, sample data, tests and documentation. Update attribution and actual verification results before submission.
+AI assistance: ChatGPT / Codex generated this starter,  sample data, tests and documentation. Update attribution and actual verification results before submission.
