@@ -22,3 +22,9 @@ details { border-top:1px solid #0002 }
 summary { padding:13px 0; cursor:pointer; font-weight:650 }
 footer { color:#526862; font-size:15px; margin:22px 0 }
 @media(max-width:380px){.controls{grid-template-columns:1fr}strong{font-size:18px}}
+.staff fieldset { border:0; margin:0; padding:0; min-width:0 }
+.staff label { display:block; margin-top:14px }
+.staff textarea { display:block; width:100%; margin-top:6px; min-height:86px; border:1px solid #a3b5ad; border-radius:12px; padding:12px; font:inherit }
+.staff button[type=submit] { margin:20px 0; background:#153c38; color:white; width:100% }
+.staff [role=alert] { color:#963711 }
+footer { display:flex; flex-wrap:wrap; gap:12px }

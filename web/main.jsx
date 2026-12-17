@@ -1,8 +1,10 @@
 import React, {useEffect, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import './style.css'
+import Teacher from './Teacher.jsx'
 
 function App() {
+  const [staff,setStaff] = useState(false)
   const [hi, setHi] = useState(false)
   const [grade, setGrade] = useState('5')
   const [date, setDate] = useState('2026-12-18')
@@ -38,6 +40,15 @@ function App() {
     conflict:t('Notices disagree','सूचनाओं में अंतर है'),
     error:t('Could not check','जाँच नहीं हो सकी')
   }
+  if (staff) return <Teacher exit={notice=>{
+    if (notice) {
+      setGrade(String(notice.first))
+      setDate(notice.date)
+    }
+    setResponse(null)
+    setRetry(value=>value+1)
+    setStaff(false)
+  }}/>
   return <main>
     <header><strong><i>✳</i> Chutti Hai Kya?</strong>
       <button onClick={()=>setHi(!hi)}>{t('हिन्दी','English')}</button>
@@ -76,6 +87,7 @@ function App() {
         {t('Check Class ' + comparisonGrade + ' · 18 Dec 2026',
            'कक्षा ' + comparisonGrade + ' देखें · 18 दिसंबर 2026')}
       </button>
+      {import.meta.env.MODE==='sam' && <button onClick={()=>setStaff(true)}>{t('Teacher sign-in','शिक्षक लॉगिन')}</button>}
     </footer>
   </main>
 }
